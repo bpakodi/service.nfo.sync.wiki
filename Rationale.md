@@ -31,22 +31,25 @@ The nfo sync addon for Kodi (_service.nfo.sync_) is designed to help Kodi mainta
 # OK, it seems so great... so why only few people use NFOs?
 Good question indeed :-)
 
-First, NFOs are probably overkill for most of the people, who run only a single Kodi instance and have a few dozen video files that will change regularly. Maintaining a NFO source of data often requires third party tools (see [Kodi wiki / Supplemental Tools](https://kodi.wiki/view/Supplemental_tools)) to perform mass updates on NFOs files.
+First, NFOs are probably overkill for most of the people, who run only a single Kodi instance and have a few dozen of video files changing frequently. Maintaining a NFO source of data often requires third party tools (see [Kodi wiki / Supplemental Tools](https://kodi.wiki/view/Supplemental_tools)) to perform mass updates on NFOs files.
 
 Second, there are severe drawbacks when dealing with NFO files on Kodi:
 * NFOs are intended for the **initial import** of videos only
-* all subsequent updates on the files will not be taken into account by Kodi, unless you:
-  * manually refresh each and every entry that need some,
-  * purge your library, and perform a full import again
-* Kodi will not update the NFO files:
-  * so it will not save useful information in NFOs: watched state, user rating, resume point
+* all subsequent updates on the NFO files will not be taken into account by Kodi, unless you:
+  * manually refresh each and every video that need it,
+  * purge your whole library, and perform a full import again
+* Kodi will also not update the NFO files:
+  * so it will not save in NFOs some useful information we would like to share amongst our media devices: watched state, user rating, resume point
 
-# Here comes nfo sync!
-The nfo sync addon aims at addressing these limitations of Kodi, when using NFO files as your video information.
-Basically, it automates some simple behavior to ensure a two-way synchronization:
+# So here comes the addon!
+The _nfo sync_ addon aims at addressing these limitations in Kodi, when using NFO files as your video information.
+
+Basically, it automates some simple behavior to ensure two-way synchronization:
 * **Import**: refresh Kodi entries whose associated NFOs have been updated
   * NFO -> Kodi
-  * triggered on: video library scan (_Kodi event: VideoLibrary.OnScanFinished_)
+  * triggered when: video library scan is finished
 * **Export**: inject the updated value of 'watched', 'user rating' and 'resume point' into the NFO file
   * Kodi -> NFO
-  * triggered on: watched status toggle (_Kodi event: VideoLibrary.OnUpdate / payload = 'playcount')
+  * triggered when: watched status is toggled on a video (more triggers soon?)
+
+Many aspects of the service internal processing may be adjusted in the [addon settings](../Installation-&-Configuration), although the default configuration should be fine for most of users.
