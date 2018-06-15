@@ -1,1 +1,3 @@
-Welcome to the service.nfo.sync wiki!
+# service.nfo.sync Kodi addon
+
+
