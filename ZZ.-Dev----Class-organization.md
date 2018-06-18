@@ -1,12 +1,14 @@
 # Overview
 
 ## `NFOHandler` classes:
-* hold video details, and soup
-* perform actual load + save
-  * `load()` includes parsing / building the XML content
+* holds video details, and soup
+* performs actual query to library, and load + save to file
+* provides:
+  * `load()` and `save()`
+  * `add_tag()`: useful when building / patching the XML
+* overridden methods:
+  * `make_xml()`: by default, will load from file
 * derived classes:
-  * `LoadNFOHandler`: just load NFO
-  * `UpdateNFOHandler`: load NFO and export playcount, ...
   * `BuildNFOHandler` (virtual)
   * `MovieBuildNFOHandler`
 
@@ -22,10 +24,10 @@
     * optionally apply script (see `self.ignore_script`)
     * call overloaded `process_entry()`
   * call post process method 
-* provide:
+* provides:
   * `load_script()`
   * `apply_script()`
-* overloaded methods:
+* overridden methods:
   * `get_entries()`
   * `process_entry()`
 
