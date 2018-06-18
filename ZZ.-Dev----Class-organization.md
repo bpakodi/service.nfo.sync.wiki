@@ -37,7 +37,7 @@
   * `apply_script()`
 * overridden methods:
   * `populate_entries()`
-  * `on_nfo_loaded()`, `on_nfo_saved()`, `on_nfo_error()`
+  * `on_nfo_loaded()`, `on_nfo_saved()`, `on_nfo_failed()`
   * `on_process_completed()`
 
 # Questions:
