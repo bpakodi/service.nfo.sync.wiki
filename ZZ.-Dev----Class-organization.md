@@ -21,22 +21,24 @@
 ## `BaseTask`:
 * `__init__(task_family, video_type, ignore_script)`
 * common skeleton for processing a single entry, or a list, typically:
-  * load script
+  * `populate_entries()`
+  * `load_script()`
   * loop through entries, and for each:
-    * instanciate NFOHandler
+    * `make_handler()`
     * `on_nfo_loaded()`
-    * `load_script()` (optional, see `self.ignore_script`)
+    * `apply_script()` (optional, see `self.ignore_script`)
     * save, and if content actually changed:
       * `on_nfo_saved()`
   * `on_process_completed()`
   * notify user
 * provides:
+  * `make_handler()`
   * `load_script()`
   * `apply_script()`
 * overridden methods:
-  * `get_entries()`
-  * `on_nfo_loaded()`, `on_nfo_saved()`
+  * `populate_entries()`
+  * `on_nfo_loaded()`, `on_nfo_saved()`, `on_nfo_error()`
   * `on_process_completed()`
 
 # Questions:
-* where should we manage falling back to a different handler?
+* where should we manage falling back to a different handler? Task?
