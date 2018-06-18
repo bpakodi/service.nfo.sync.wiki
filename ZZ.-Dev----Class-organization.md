@@ -5,10 +5,10 @@
 * perform actual load + save
   * `load()` includes parsing / building the XML content
 * derived classes:
-  * `NFOLoadHandler`: just load NFO
-  * `NFOUpdateHandler`: load NFO and export playcount, ...
-  * `NFORebuildHandler` (virtual)
-  * `NFOMovieRebuildHandler`
+  * `LoadNFOHandler`: just load NFO
+  * `UpdateNFOHandler`: load NFO and export playcount, ...
+  * `BuildNFOHandler` (virtual)
+  * `MovieBuildNFOHandler`
 
 ## `Library` module:
 * to be used as: `import resources.lib.library as Library`
