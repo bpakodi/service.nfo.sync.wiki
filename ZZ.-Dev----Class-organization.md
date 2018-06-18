@@ -5,7 +5,7 @@
 * perform actual load + save
   * `load()` includes parsing / building the XML content
 * derived classes:
-  * `NFOUpdateHandler`: just load NFO
+  * `NFOLoadHandler`: just load NFO
   * `NFOUpdateHandler`: load NFO and export playcount, ...
   * `NFORebuildHandler` (virtual)
   * `NFOMovieRebuildHandler`
