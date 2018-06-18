@@ -15,7 +15,7 @@
 * move `JSONRPC_METHODS`, `get_details()` and `get_list()` from `BaseTask`
 
 ## `BaseTask`:
-* `__init__()`
+* `__init__(task_family, video_type, ignore_script)`
 * common skeleton for processing a single entry, or a list
   * load script
   * loop through entries, and for each:
