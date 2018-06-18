@@ -25,6 +25,7 @@
   * `load_script()`
   * loop through entries, and for each:
     * `get_nfo_handler()`
+    * `nfo.make_xml()`
     * `on_nfo_loaded()`
     * `apply_script()` (optional, see `self.ignore_script`)
     * save, and if content actually changed:
@@ -33,8 +34,7 @@
   * notify user
 * provides:
   * `get_nfo_handler()`
-  * `nfo.make_xml()`
-  * `load_script()`
+ * `load_script()`
   * `apply_script()`
 * overridden methods:
   * `populate_entries()`
