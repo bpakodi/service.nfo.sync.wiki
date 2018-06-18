@@ -14,7 +14,9 @@
 
 ## `Library` module:
 * to be used as: `import resources.lib.library as Library`
-* move `JSONRPC_METHODS`, `get_details()` and `get_list()` from `BaseTask`
+* provides:
+  * `get_details()` and `get_list()`
+  * `JSONRPC_METHODS`: dictionary of useful JSON-RPC methods, organized by video type
 
 ## `BaseTask`:
 * `__init__(task_family, video_type, ignore_script)`
