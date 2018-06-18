@@ -32,7 +32,8 @@
   * `on_process_completed()`
   * notify user
 * provides:
-  * `get_nfo_handler()`: can be overridden to provide a fallback
+  * `get_nfo_handler()`
+  * `nfo.make_xml()`
   * `load_script()`
   * `apply_script()`
 * overridden methods:
