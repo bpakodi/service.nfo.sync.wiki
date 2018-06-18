@@ -20,18 +20,23 @@
 
 ## `BaseTask`:
 * `__init__(task_family, video_type, ignore_script)`
-* common skeleton for processing a single entry, or a list
+* common skeleton for processing a single entry, or a list, typically:
   * load script
   * loop through entries, and for each:
-    * optionally apply script (see `self.ignore_script`)
-    * call overloaded `process_entry()`
-  * call post process method 
+    * instanciate NFOHandler
+    * `on_nfo_loaded()`
+    * `load_script()` (optional, see `self.ignore_script`)
+    * save, and if content actually changed:
+      * `on_nfo_saved()`
+  * `on_process_completed()`
+  * notify user
 * provides:
   * `load_script()`
   * `apply_script()`
 * overridden methods:
   * `get_entries()`
-  * `process_entry()`
+  * `on_nfo_loaded()`, `on_nfo_saved()`
+  * `on_process_completed()`
 
 # Questions:
 * where should we manage falling back to a different handler?
